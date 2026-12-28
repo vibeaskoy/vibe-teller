@@ -5,166 +5,193 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101014">
-<title>VIBE – DAGENS PRODUKSJON</title>
+<title>VIBE - DAGENS PRODUKSJON</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px 10px}
+header{text-align:center;padding:22px 10px 14px}
 .logo{color:#ff4da6;font-size:52px;font-weight:900;letter-spacing:6px;text-shadow:0 0 20px #ff4da655}
 .scissors{font-size:30px;margin:5px}
-h1{font-size:22px;letter-spacing:2px}
+h1{font-size:22px;letter-spacing:2px;margin:10px 0}
 #date{color:#aaa;font-size:14px}
-main{max-width:1000px;margin:auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:15px}
-.staff{background:#202027;border:1px solid #38333e;border-radius:20px;padding:18px;text-align:center}
-.staff-top{display:flex;align-items:center;justify-content:center;position:relative}
-.staff h2{color:#ff4da6;font-size:27px;margin:5px 0 15px;letter-spacing:2px}
-.hide-button{position:absolute;right:0;top:0;width:27px;height:27px;min-height:27px;padding:0;border-radius:50%;background:#393541;color:#aaa;font-size:16px;font-weight:bold}
-.counters{display:flex;justify-content:space-around;margin-bottom:18px}
-.number{font-size:38px;font-weight:bold}
-.caption{color:#aaa;font-size:12px;letter-spacing:1px}
+main{max-width:1100px;margin:auto;padding:10px}
+.staff{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#252b43,#171725);border:1px solid #383e5b;border-radius:20px;padding:15px;position:relative;text-align:center;box-shadow:0 5px 18px #0005}
+.top{display:flex;align-items:center;justify-content:center;position:relative}
+.card h2{color:#ff4da6;font-size:25px;margin:5px 0 15px;letter-spacing:2px}
+.hide{position:absolute;right:0;top:0;width:30px;height:30px;min-height:30px;border:0;border-radius:50%;background:#465477;color:white;font-size:19px;font-weight:bold;cursor:pointer}
+.counters{display:flex;justify-content:space-around;margin-bottom:14px}
+.number{font-size:34px;font-weight:bold}
+.caption{color:#bbb;font-size:12px;letter-spacing:1px;margin-top:2px}
 .buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{border:0;border-radius:15px;min-height:75px;font-size:19px;font-weight:900;cursor:pointer;color:#111;touch-action:manipulation}
-button:active{transform:scale(.96)}
-.customer{background:#28d878;box-shadow:0 0 18px #28d87855}
-.product{background:#ff963d;box-shadow:0 0 18px #ff963d55}
-.total{max-width:1000px;margin:15px auto;padding:22px 15px;background:linear-gradient(135deg,#302333,#202027);border:1px solid #ff4da677;border-radius:20px;text-align:center}
-.total h2{color:#ff4da6;letter-spacing:2px;margin:0 0 15px;font-size:22px}
-.total-grid{display:flex;justify-content:center;gap:clamp(35px,10vw,110px)}
-.total .number{font-size:48px}
-.hidden-area{max-width:1000px;margin:15px auto;padding:0 10px;text-align:center}
-.hidden-toggle{min-height:42px;padding:10px 16px;background:#302333;color:#ff9aca;border:1px solid #ff4da666;border-radius:12px;font-size:14px}
-.hidden-list{display:none;margin-top:10px;padding:12px;background:#202027;border-radius:14px}
-.hidden-list.open{display:block}
-.hidden-person{display:inline-block;margin:5px;padding:10px 14px;min-height:40px;background:#38333e;color:white;border-radius:10px;font-size:14px}
-footer{text-align:center;color:#888;padding:15px;font-size:12px}
+button.action{border:0;border-radius:15px;min-height:72px;font-size:17px;font-weight:900;cursor:pointer;color:#111;touch-action:manipulation}
+button.action:active{transform:scale(.96)}
+.customer{background:linear-gradient(135deg,#00ef9a,#38d7a8);box-shadow:0 0 16px #00ef9a55}
+.product{background:linear-gradient(135deg,#ffb52e,#ffd36a);box-shadow:0 0 16px #ffb52e55}
+button:disabled{opacity:.5}
+.minimized{display:none}
+#showArea{text-align:center;margin:15px 0}
+.showBtn{border:1px solid #59627d;background:#252b43;color:white;border-radius:20px;padding:9px 14px;margin:4px;cursor:pointer}
+.total{margin:22px 0 10px;background:#202238;border:1px solid #484d70;border-radius:18px;padding:20px;text-align:center}
+.total h2{margin:0 0 14px;color:#ff4da6;letter-spacing:2px}
+.totalgrid{display:flex;justify-content:center;gap:55px}
+.total .number{font-size:38px}
+.status{text-align:center;color:#aaa;font-size:12px;padding:12px}
+.error{color:#ff8a8a}
+@media(max-width:600px){.staff{grid-template-columns:1fr 1fr;gap:8px}.card{padding:10px}.card h2{font-size:18px}.number{font-size:28px}button.action{font-size:14px;min-height:62px}.caption{font-size:10px}.totalgrid{gap:35px}}
 </style>
 </head>
 <body>
 <header>
-<div class="logo">VIBE</div>
-<div class="scissors">✂</div>
-<h1>VIBE – DAGENS PRODUKSJON</h1>
-<div id="date"></div>
+  <div class="logo">VIBE</div>
+  <div class="scissors">✂</div>
+  <h1>VIBE – DAGENS PRODUKSJON</h1>
+  <div id="date"></div>
 </header>
 
-<main id="staff"></main>
-
-<section class="hidden-area">
-<button class="hidden-toggle" id="hidden-toggle">VIS SKJULTE FRISØRER</button>
-<div class="hidden-list" id="hidden-list"></div>
-</section>
-
-<section class="total">
-<h2>TOTALT I DAG</h2>
-<div class="total-grid">
-<div><div class="number" id="total-customers">0</div><div class="caption">KUNDER</div></div>
-<div><div class="number" id="total-products">0</div><div class="caption">PRODUKTER</div></div>
-</div>
-</section>
-
-<footer>VIBE – DAGENS PRODUKSJON</footer>
+<main>
+  <div id="staff" class="staff"></div>
+  <div id="showArea"></div>
+  <section class="total">
+    <h2>TOTALT I DAG</h2>
+    <div class="totalgrid">
+      <div><div class="number" id="totalCustomers">0</div><div class="caption">KUNDER</div></div>
+      <div><div class="number" id="totalProducts">0</div><div class="caption">PRODUKTER</div></div>
+    </div>
+  </section>
+  <div class="status" id="status">Kobler til databasen ...</div>
+</main>
 
 <script>
-const names=["THERESE","HELENE","KARMELE","ANNA","HEGE","TORILL","ILANA","ANDREA"];
-const dateKey=new Date().toLocaleDateString("sv-SE");
-const dataKey="vibe-teller-"+dateKey;
-const hiddenKey="vibe-teller-hidden-"+dateKey;
+const SUPABASE_URL = "https://qtizxdaqtiwynfipbvfl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_E0nRtBszvQhOddC2fjNu0Q_lcKQFsI7";
 
-document.getElementById("date").textContent=new Date().toLocaleDateString("no-NO",{
-weekday:"long",day:"numeric",month:"long",year:"numeric"
-});
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let records={};
-let hidden=[];
+let staffList = [];
+let events = [];
+let minimized = new Set();
 
-try{records=JSON.parse(localStorage.getItem(dataKey)||"{}")}catch(e){records={}}
-try{hidden=JSON.parse(localStorage.getItem(hiddenKey)||"[]")}catch(e){hidden=[]}
-
-function save(){
-localStorage.setItem(dataKey,JSON.stringify(records));
-localStorage.setItem(hiddenKey,JSON.stringify(hidden));
+function todayStart(){
+  const d = new Date();
+  return new Date(d.getFullYear(),d.getMonth(),d.getDate()).toISOString();
+}
+function tomorrowStart(){
+  const d = new Date();
+  d.setDate(d.getDate()+1);
+  return new Date(d.getFullYear(),d.getMonth(),d.getDate()).toISOString();
+}
+function updateDate(){
+  document.getElementById("date").textContent =
+    new Date().toLocaleDateString("no-NO",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+function setStatus(message,error=false){
+  const el=document.getElementById("status");
+  el.textContent=message;
+  el.className="status"+(error?" error":"");
 }
 
-function register(name,type){
-if(!records[name])records[name]={customers:0,products:0};
-records[name][type]++;
-save();
-render();
+async function loadData(){
+  setStatus("Henter dagens produksjon ...");
+  const [staffResult,eventResult]=await Promise.all([
+    db.from("staff").select("*").order("display_order"),
+    db.from("production_events").select("*")
+      .gte("created_at",todayStart()).lt("created_at",tomorrowStart())
+  ]);
+  if(staffResult.error){setStatus("Feil ved henting av frisører: "+staffResult.error.message,true);return;}
+  if(eventResult.error){setStatus("Feil ved henting av produksjon: "+eventResult.error.message,true);return;}
+  staffList=staffResult.data||[];
+  events=eventResult.data||[];
+  render();
+  setStatus("Tilkoblet – registreringene lagres i databasen.");
 }
 
-function hidePerson(name){
-if(!hidden.includes(name))hidden.push(name);
-save();
-render();
-}
-
-function showPerson(name){
-hidden=hidden.filter(person=>person!==name);
-save();
-render();
+function counts(id){
+  const own=events.filter(e=>e.staff_id===id);
+  return {
+    customer:own.filter(e=>e.event_type==="customer").length,
+    product:own.filter(e=>e.event_type==="product").length
+  };
 }
 
 function render(){
-const container=document.getElementById("staff");
-container.innerHTML="";
-let totalCustomers=0,totalProducts=0;
+  const area=document.getElementById("staff");
+  area.innerHTML="";
+  let totalC=0,totalP=0;
+  const showArea=document.getElementById("showArea");
+  showArea.innerHTML="";
 
-names.forEach(name=>{
-const record=records[name]||{customers:0,products:0};
-totalCustomers+=record.customers;
-totalProducts+=record.products;
+  staffList.forEach(person=>{
+    const c=counts(person.id);
+    totalC+=c.customer; totalP+=c.product;
 
-if(hidden.includes(name))return;
+    if(minimized.has(person.id)){
+      const b=document.createElement("button");
+      b.className="showBtn";
+      b.textContent="+ "+person.name;
+      b.onclick=()=>{minimized.delete(person.id);render();};
+      showArea.appendChild(b);
+      return;
+    }
 
-const card=document.createElement("section");
-card.className="staff";
-card.innerHTML=`
-<div class="staff-top">
-<h2>${name}</h2>
-<button class="hide-button" aria-label="Skjul ${name}">−</button>
-</div>
-<div class="counters">
-<div><div class="number">${record.customers}</div><div class="caption">KUNDER</div></div>
-<div><div class="number">${record.products}</div><div class="caption">PRODUKTER</div></div>
-</div>
-<div class="buttons">
-<button class="customer">+ KUNDE</button>
-<button class="product">+ PRODUKT</button>
-</div>`;
+    const card=document.createElement("section");
+    card.className="card";
+    const top=document.createElement("div");
+    top.className="top";
+    const name=document.createElement("h2");
+    name.textContent=person.name.toUpperCase();
+    const hide=document.createElement("button");
+    hide.className="hide";
+    hide.textContent="−";
+    hide.title="Minimer frisøren";
+    hide.onclick=()=>{minimized.add(person.id);render();};
+    top.append(name,hide);
 
-card.querySelector(".hide-button").onclick=()=>hidePerson(name);
-card.querySelector(".customer").onclick=()=>register(name,"customers");
-card.querySelector(".product").onclick=()=>register(name,"products");
-container.appendChild(card);
-});
+    const counters=document.createElement("div");
+    counters.className="counters";
+    counters.innerHTML=`
+      <div><div class="number">${c.customer}</div><div class="caption">KUNDER</div></div>
+      <div><div class="number">${c.product}</div><div class="caption">PRODUKTER</div></div>`;
 
-document.getElementById("total-customers").textContent=totalCustomers;
-document.getElementById("total-products").textContent=totalProducts;
+    const buttons=document.createElement("div");
+    buttons.className="buttons";
+    const customer=document.createElement("button");
+    customer.className="action customer";
+    customer.textContent="+ KUNDE";
+    customer.onclick=()=>register(person.id,"customer",customer);
+    const product=document.createElement("button");
+    product.className="action product";
+    product.textContent="+ PRODUKT";
+    product.onclick=()=>register(person.id,"product",product);
+    buttons.append(customer,product);
+    card.append(top,counters,buttons);
+    area.appendChild(card);
+  });
 
-const hiddenList=document.getElementById("hidden-list");
-hiddenList.innerHTML="";
-
-hidden.forEach(name=>{
-const button=document.createElement("button");
-button.className="hidden-person";
-button.textContent="+ "+name;
-button.onclick=()=>showPerson(name);
-hiddenList.appendChild(button);
-});
-
-const toggle=document.getElementById("hidden-toggle");
-toggle.textContent=hidden.length
-?"VIS SKJULTE FRISØRER ("+hidden.length+")"
-:"INGEN SKJULTE FRISØRER";
-
-toggle.disabled=hidden.length===0;
+  document.getElementById("totalCustomers").textContent=totalC;
+  document.getElementById("totalProducts").textContent=totalP;
 }
 
-document.getElementById("hidden-toggle").onclick=()=>{
-document.getElementById("hidden-list").classList.toggle("open");
-};
+async function register(staffId,type,button){
+  if(button.disabled)return;
+  button.disabled=true;
+  const {data,error}=await db.from("production_events")
+    .insert({staff_id:staffId,event_type:type}).select().single();
+  button.disabled=false;
+  if(error){setStatus("Kunne ikke lagre: "+error.message,true);return;}
+  events.push(data);
+  render();
+  setStatus("Registrert og lagret.");
+}
 
-render();
+updateDate();
+loadData();
+
+// Oppdater tallene dersom en annen enhet registrerer produksjon.
+db.channel("vibe-production")
+  .on("postgres_changes",{event:"*",schema:"public",table:"production_events"},()=>loadData())
+  .subscribe();
 </script>
 </body>
 </html>

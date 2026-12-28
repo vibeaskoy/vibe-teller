@@ -5,41 +5,47 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101014">
-<title>VIBE - DAGENS PRODUKSJON</title>
+<title>VIBE – DAGENS PRODUKSJON</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:22px 10px 14px}
-.logo{color:#ff4da6;font-size:52px;font-weight:900;letter-spacing:6px;text-shadow:0 0 20px #ff4da655}
+body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif;padding:14px}
+header{text-align:center;padding:16px 5px 22px}
+.logo{color:#ff4da6;font-size:48px;font-weight:900;letter-spacing:5px}
 .scissors{font-size:30px;margin:5px}
-h1{font-size:22px;letter-spacing:2px;margin:10px 0}
+h1{font-size:22px;letter-spacing:2px;margin:8px 0}
 #date{color:#aaa;font-size:14px}
-main{max-width:1100px;margin:auto;padding:10px}
-.staff{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.card{background:linear-gradient(145deg,#252b43,#171725);border:1px solid #383e5b;border-radius:20px;padding:15px;position:relative;text-align:center;box-shadow:0 5px 18px #0005}
-.top{display:flex;align-items:center;justify-content:center;position:relative}
-.card h2{color:#ff4da6;font-size:25px;margin:5px 0 15px;letter-spacing:2px}
-.hide{position:absolute;right:0;top:0;width:30px;height:30px;min-height:30px;border:0;border-radius:50%;background:#465477;color:white;font-size:19px;font-weight:bold;cursor:pointer}
+main{max-width:1100px;margin:auto}
+.staff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.staff{background:#20243a;border:1px solid #383f62;border-radius:18px;padding:14px;text-align:center;position:relative}
+.staff h2{color:#ff4da6;font-size:23px;margin:7px 0 14px}
+.hide{position:absolute;right:9px;top:9px;border:0;border-radius:50%;background:#52628a;color:white;width:28px;height:28px;font-size:18px;cursor:pointer}
 .counters{display:flex;justify-content:space-around;margin-bottom:14px}
 .number{font-size:34px;font-weight:bold}
-.caption{color:#bbb;font-size:12px;letter-spacing:1px;margin-top:2px}
-.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button.action{border:0;border-radius:15px;min-height:72px;font-size:17px;font-weight:900;cursor:pointer;color:#111;touch-action:manipulation}
-button.action:active{transform:scale(.96)}
-.customer{background:linear-gradient(135deg,#00ef9a,#38d7a8);box-shadow:0 0 16px #00ef9a55}
-.product{background:linear-gradient(135deg,#ffb52e,#ffd36a);box-shadow:0 0 16px #ffb52e55}
-button:disabled{opacity:.5}
-.minimized{display:none}
-#showArea{text-align:center;margin:15px 0}
-.showBtn{border:1px solid #59627d;background:#252b43;color:white;border-radius:20px;padding:9px 14px;margin:4px;cursor:pointer}
-.total{margin:22px 0 10px;background:#202238;border:1px solid #484d70;border-radius:18px;padding:20px;text-align:center}
-.total h2{margin:0 0 14px;color:#ff4da6;letter-spacing:2px}
-.totalgrid{display:flex;justify-content:center;gap:55px}
+.caption{color:#ccc;font-size:12px;letter-spacing:1px;margin-top:2px}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{cursor:pointer;font-family:inherit}
+.add{border:0;border-radius:14px;min-height:65px;font-size:17px;font-weight:900;color:#14202a}
+.customer{background:#32e3a0}
+.product{background:#ffbd45}
+.add:active{transform:scale(.97)}
+.hidden-area{margin:18px 0;text-align:center}
+.hidden-area h3{color:#bbb;font-size:14px}
+.hidden-person{display:inline-block;margin:4px;padding:8px 13px;border:1px solid #555b7d;border-radius:20px;background:#292e48;color:#fff}
+.total{margin:22px 0;background:#25283d;border:1px solid #424a70;border-radius:18px;padding:18px;text-align:center}
+.total h2{color:#ff4da6;margin:0 0 14px}
+.total-row{display:flex;justify-content:space-around;gap:12px}
 .total .number{font-size:38px}
-.status{text-align:center;color:#aaa;font-size:12px;padding:12px}
-.error{color:#ff8a8a}
-@media(max-width:600px){.staff{grid-template-columns:1fr 1fr;gap:8px}.card{padding:10px}.card h2{font-size:18px}.number{font-size:28px}button.action{font-size:14px;min-height:62px}.caption{font-size:10px}.totalgrid{gap:35px}}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:18px 0}
+.tool{border:1px solid #555b7d;background:#292e48;color:white;border-radius:10px;padding:11px 15px;font-size:14px}
+.history{background:#20243a;border-radius:16px;padding:16px;margin:20px 0}
+.history h2{color:#ff4da6}
+input{background:#303650;color:white;border:1px solid #68708d;border-radius:8px;padding:10px;font-size:16px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+td,th{padding:9px 5px;border-bottom:1px solid #444b67;text-align:left}
+.status{text-align:center;color:#aaa;font-size:13px;margin:10px}
+.error{color:#ff8c8c}
+@media(max-width:500px){body{padding:8px}.staff-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.staff{padding:10px}.staff h2{font-size:18px}.add{font-size:14px;min-height:58px}.number{font-size:29px}.caption{font-size:10px}.logo{font-size:40px}}
 </style>
 </head>
 <body>
@@ -51,147 +57,180 @@ button:disabled{opacity:.5}
 </header>
 
 <main>
-  <div id="staff" class="staff"></div>
-  <div id="showArea"></div>
+  <div id="staffGrid" class="staff-grid"></div>
+  <div id="hiddenArea" class="hidden-area"></div>
+
   <section class="total">
-    <h2>TOTALT I DAG</h2>
-    <div class="totalgrid">
+    <h2>DAGENS TOTAL</h2>
+    <div class="total-row">
       <div><div class="number" id="totalCustomers">0</div><div class="caption">KUNDER</div></div>
       <div><div class="number" id="totalProducts">0</div><div class="caption">PRODUKTER</div></div>
     </div>
   </section>
-  <div class="status" id="status">Kobler til databasen ...</div>
+
+  <div class="tools">
+    <button class="tool" onclick="undoLast()">↶ Angre siste registrering</button>
+    <button class="tool" onclick="loadData()">⟳ Oppdater tall</button>
+  </div>
+
+  <div id="status" class="status">Kobler til databasen …</div>
+
+  <section class="history">
+    <h2>REGISTRERINGSHISTORIKK</h2>
+    <label for="historyDate">Velg dato: </label>
+    <input type="date" id="historyDate">
+    <div id="historySummary"></div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Klokkeslett</th><th>Frisør</th><th>Registrering</th></tr></thead>
+        <tbody id="historyRows"></tbody>
+      </table>
+    </div>
+  </section>
 </main>
 
 <script>
 const SUPABASE_URL = "https://qtizxdaqtiwynfipbvfl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_E0nRtBszvQhOddC2fjNu0Q_lcKQFsI7";
-
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-let staffList = [];
-let events = [];
-let minimized = new Set();
+let staff = [];
+let todayEvents = [];
+let busy = false;
 
-function todayStart(){
-  const d = new Date();
-  return new Date(d.getFullYear(),d.getMonth(),d.getDate()).toISOString();
+function localDate(d=new Date()){
+  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
 }
-function tomorrowStart(){
-  const d = new Date();
-  d.setDate(d.getDate()+1);
-  return new Date(d.getFullYear(),d.getMonth(),d.getDate()).toISOString();
-}
-function updateDate(){
-  document.getElementById("date").textContent =
-    new Date().toLocaleDateString("no-NO",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+function dayBounds(date){
+  const [y,m,d]=date.split("-").map(Number);
+  const start=new Date(y,m-1,d);
+  const end=new Date(y,m-1,d+1);
+  return {start:start.toISOString(),end:end.toISOString()};
 }
 function setStatus(message,error=false){
   const el=document.getElementById("status");
   el.textContent=message;
   el.className="status"+(error?" error":"");
 }
-
-async function loadData(){
-  setStatus("Henter dagens produksjon ...");
-  const [staffResult,eventResult]=await Promise.all([
-    db.from("staff").select("*").order("display_order"),
-    db.from("production_events").select("*")
-      .gte("created_at",todayStart()).lt("created_at",tomorrowStart())
-  ]);
-  if(staffResult.error){setStatus("Feil ved henting av frisører: "+staffResult.error.message,true);return;}
-  if(eventResult.error){setStatus("Feil ved henting av produksjon: "+eventResult.error.message,true);return;}
-  staffList=staffResult.data||[];
-  events=eventResult.data||[];
-  render();
-  setStatus("Tilkoblet – registreringene lagres i databasen.");
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
-function counts(id){
-  const own=events.filter(e=>e.staff_id===id);
+function countsFor(id){
+  const rows=todayEvents.filter(e=>e.staff_id===id);
   return {
-    customer:own.filter(e=>e.event_type==="customer").length,
-    product:own.filter(e=>e.event_type==="product").length
+    customers:rows.filter(e=>e.event_type==="customer").length,
+    products:rows.filter(e=>e.event_type==="product").length
   };
 }
-
 function render(){
-  const area=document.getElementById("staff");
-  area.innerHTML="";
-  let totalC=0,totalP=0;
-  const showArea=document.getElementById("showArea");
-  showArea.innerHTML="";
+  const visible=staff.filter(s=>s.active_today);
+  const hidden=staff.filter(s=>!s.active_today);
+  document.getElementById("staffGrid").innerHTML=visible.map(s=>{
+    const c=countsFor(s.id);
+    return `<article class="staff">
+      <button class="hide" title="Minimer frisør" onclick="toggleStaff(${s.id},false)">−</button>
+      <h2>${escapeHtml(s.name.toUpperCase())}</h2>
+      <div class="counters">
+        <div><div class="number">${c.customers}</div><div class="caption">KUNDER</div></div>
+        <div><div class="number">${c.products}</div><div class="caption">PRODUKTER</div></div>
+      </div>
+      <div class="buttons">
+        <button class="add customer" onclick="registerEvent(${s.id},'customer')">+ KUNDE</button>
+        <button class="add product" onclick="registerEvent(${s.id},'product')">+ PRODUKT</button>
+      </div>
+    </article>`;
+  }).join("");
 
-  staffList.forEach(person=>{
-    const c=counts(person.id);
-    totalC+=c.customer; totalP+=c.product;
+  document.getElementById("hiddenArea").innerHTML=hidden.length
+    ? `<h3>FRISØRER SOM ER MINIMERT – trykk + for å vise</h3>`+
+      hidden.map(s=>`<button class="hidden-person" onclick="toggleStaff(${s.id},true)">＋ ${escapeHtml(s.name)}</button>`).join("")
+    : "";
 
-    if(minimized.has(person.id)){
-      const b=document.createElement("button");
-      b.className="showBtn";
-      b.textContent="+ "+person.name;
-      b.onclick=()=>{minimized.delete(person.id);render();};
-      showArea.appendChild(b);
-      return;
-    }
-
-    const card=document.createElement("section");
-    card.className="card";
-    const top=document.createElement("div");
-    top.className="top";
-    const name=document.createElement("h2");
-    name.textContent=person.name.toUpperCase();
-    const hide=document.createElement("button");
-    hide.className="hide";
-    hide.textContent="−";
-    hide.title="Minimer frisøren";
-    hide.onclick=()=>{minimized.add(person.id);render();};
-    top.append(name,hide);
-
-    const counters=document.createElement("div");
-    counters.className="counters";
-    counters.innerHTML=`
-      <div><div class="number">${c.customer}</div><div class="caption">KUNDER</div></div>
-      <div><div class="number">${c.product}</div><div class="caption">PRODUKTER</div></div>`;
-
-    const buttons=document.createElement("div");
-    buttons.className="buttons";
-    const customer=document.createElement("button");
-    customer.className="action customer";
-    customer.textContent="+ KUNDE";
-    customer.onclick=()=>register(person.id,"customer",customer);
-    const product=document.createElement("button");
-    product.className="action product";
-    product.textContent="+ PRODUKT";
-    product.onclick=()=>register(person.id,"product",product);
-    buttons.append(customer,product);
-    card.append(top,counters,buttons);
-    area.appendChild(card);
-  });
-
-  document.getElementById("totalCustomers").textContent=totalC;
-  document.getElementById("totalProducts").textContent=totalP;
+  document.getElementById("totalCustomers").textContent=todayEvents.filter(e=>e.event_type==="customer").length;
+  document.getElementById("totalProducts").textContent=todayEvents.filter(e=>e.event_type==="product").length;
 }
-
-async function register(staffId,type,button){
-  if(button.disabled)return;
-  button.disabled=true;
-  const {data,error}=await db.from("production_events")
-    .insert({staff_id:staffId,event_type:type}).select().single();
-  button.disabled=false;
-  if(error){setStatus("Kunne ikke lagre: "+error.message,true);return;}
-  events.push(data);
-  render();
-  setStatus("Registrert og lagret.");
+async function loadData(){
+  if(busy)return;
+  try{
+    const {data:people,error:staffError}=await db.from("staff").select("*").order("display_order");
+    if(staffError)throw staffError;
+    const bounds=dayBounds(localDate());
+    const {data:events,error:eventError}=await db.from("production_events")
+      .select("id,staff_id,event_type,created_at")
+      .gte("created_at",bounds.start).lt("created_at",bounds.end)
+      .order("created_at",{ascending:true});
+    if(eventError)throw eventError;
+    staff=people||[];
+    todayEvents=events||[];
+    render();
+    setStatus("Tilkoblet – tallene er synkronisert.");
+    await loadHistory();
+  }catch(err){
+    console.error(err);
+    setStatus("Kunne ikke hente data: "+(err.message||err),true);
+  }
 }
-
-updateDate();
+async function registerEvent(staffId,type){
+  if(busy)return;
+  busy=true;
+  setStatus("Lagrer registrering …");
+  try{
+    const {error}=await db.from("production_events").insert({staff_id:staffId,event_type:type});
+    if(error)throw error;
+    await loadData();
+  }catch(err){
+    console.error(err);
+    setStatus("Registreringen ble ikke lagret: "+(err.message||err),true);
+  }finally{busy=false;}
+}
+async function toggleStaff(id,active){
+  const {error}=await db.from("staff").update({active_today:active}).eq("id",id);
+  if(error){setStatus("Kunne ikke endre frisør: "+error.message,true);return;}
+  await loadData();
+}
+async function undoLast(){
+  if(busy)return;
+  const latest=todayEvents[todayEvents.length-1];
+  if(!latest){alert("Det finnes ingen registreringer å angre i dag.");return;}
+  const person=staff.find(s=>s.id===latest.staff_id);
+  const type=latest.event_type==="customer"?"kunde":"produkt";
+  if(!confirm(`Angre siste registrering: ${person?person.name:"Frisør"} – ${type}?`))return;
+  busy=true;
+  try{
+    const {error}=await db.from("production_events").delete().eq("id",latest.id);
+    if(error)throw error;
+    await loadData();
+  }catch(err){setStatus("Kunne ikke angre: "+err.message,true);}
+  finally{busy=false;}
+}
+async function loadHistory(){
+  const date=document.getElementById("historyDate").value||localDate();
+  const bounds=dayBounds(date);
+  try{
+    const {data,error}=await db.from("production_events")
+      .select("id,staff_id,event_type,created_at")
+      .gte("created_at",bounds.start).lt("created_at",bounds.end)
+      .order("created_at",{ascending:false});
+    if(error)throw error;
+    const rows=data||[];
+    const customers=rows.filter(e=>e.event_type==="customer").length;
+    const products=rows.filter(e=>e.event_type==="product").length;
+    document.getElementById("historySummary").textContent=`${customers} kunder · ${products} produkter`;
+    document.getElementById("historyRows").innerHTML=rows.map(e=>{
+      const person=staff.find(s=>s.id===e.staff_id);
+      const time=new Date(e.created_at).toLocaleTimeString("no-NO",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+      return `<tr><td>${time}</td><td>${escapeHtml(person?person.name:"Ukjent")}</td><td>${e.event_type==="customer"?"Kunde":"Produkt"}</td></tr>`;
+    }).join("")||`<tr><td colspan="3">Ingen registreringer denne dagen.</td></tr>`;
+  }catch(err){
+    document.getElementById("historyRows").innerHTML=`<tr><td colspan="3">Kunne ikke hente historikk.</td></tr>`;
+  }
+}
+document.getElementById("historyDate").value=localDate();
+document.getElementById("historyDate").addEventListener("change",loadHistory);
+document.getElementById("date").textContent=new Date().toLocaleDateString("no-NO",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 loadData();
-
-// Oppdater tallene dersom en annen enhet registrerer produksjon.
-db.channel("vibe-production")
-  .on("postgres_changes",{event:"*",schema:"public",table:"production_events"},()=>loadData())
-  .subscribe();
+setInterval(loadData,10000);
 </script>
 </body>
 </html>

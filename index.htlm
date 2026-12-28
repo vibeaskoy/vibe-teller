@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101014">
+<title>VIBE – DAGENS PRODUKSJON</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #101014;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.logo {
+  color: #ff4da6;
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  text-shadow: 0 0 20px #ff4da655;
+}
+
+.scissors {
+  font-size: 30px;
+  margin: 5px;
+}
+
+h1 {
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+#date {
+  color: #aaa;
+  font-size: 14px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 15px;
+}
+
+.staff {
+  background: #202027;
+  border: 1px solid #38333e;
+  border-radius: 20px;
+  padding: 18px;
+  text-align: center;
+}
+
+.staff h2 {
+  color: #ff4da6;
+  font-size: 27px;
+  margin: 5px 0 15px;
+  letter-spacing: 2px;
+}
+
+.counters {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 18px;
+}
+
+.number {
+  font-size: 38px;
+  font-weight: bold;
+}
+
+.caption {
+  color: #aaa;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+button {
+  border: none;
+  border-radius: 15px;
+  min-height: 85px;
+  font-size: 19px;
+  font-weight: 900;
+  cursor: pointer;
+  color: #111;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.customer {
+  background: #28d878;
+  box-shadow: 0 0 18px #28d87855;
+}
+
+.product {
+  background: #ff963d;
+  box-shadow: 0 0 18px #ff963d55;
+}
+
+button small {
+  display: block;
+  font-size: 11px;
+  margin-top: 6px;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  padding: 25px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VIBE</div>
+  <div class="scissors">✂</div>
+  <h1>VIBE – DAGENS PRODUKSJON</h1>
+  <div id="date"></div>
+</header>
+
+<main id="staff"></main>
+
+<footer>
+  Én registrering per ferdig kunde eller solgte produkt.
+</footer>
+
+<script>
+const names = [
+  "THERESE",
+  "HELENE",
+  "KARMELE",
+  "ANNA",
+  "HEGE",
+  "TORILL",
+  "ILANA",
+  "ANDREA"
+];
+
+const dateKey = new Date().toLocaleDateString("sv-SE");
+
+document.getElementById("date").textContent =
+  new Date().toLocaleDateString("no-NO", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  });
+
+let records = {};
+
+try {
+  records = JSON.parse(
+    localStorage.getItem("vibe-teller-" + dateKey) || "{}"
+  );
+} catch (error) {
+  records = {};
+}
+
+function save() {
+  localStorage.setItem(
+    "vibe-teller-" + dateKey,
+    JSON.stringify(records)
+  );
+}
+
+function register(name, type) {
+  if (!records[name]) {
+    records[name] = { customers: 0, products: 0 };
+  }
+
+  records[name][type]++;
+  save();
+  render();
+}
+
+function render() {
+  const container = document.getElementById("staff");
+  container.innerHTML = "";
+
+  names.forEach(name => {
+    const record = records[name] || {
+      customers: 0,
+      products: 0
+    };
+
+    const card = document.createElement("section");
+    card.className = "staff";
+
+    card.innerHTML = `
+      <h2>${name}</h2>
+
+      <div class="counters">
+        <div>
+          <div class="number">${record.customers}</div>
+          <div class="caption">KUNDER</div>
+        </div>
+
+        <div>
+          <div class="number">${record.products}</div>
+          <div class="caption">PRODUKTER</div>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="customer">
+          + KUNDE
+          <small>Ferdig kunde</small>
+        </button>
+
+        <button class="product">
+          + PRODUKT
+          <small>Solgt enhet</small>
+        </button>
+      </div>
+    `;
+
+    card.querySelector(".customer").onclick = () =>
+      register(name, "customers");
+
+    card.querySelector(".product").onclick = () =>
+      register(name, "products");
+
+    container.appendChild(card);
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>

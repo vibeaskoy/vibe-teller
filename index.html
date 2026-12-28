@@ -6,334 +6,165 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101014">
 <title>VIBE – DAGENS PRODUKSJON</title>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #101014;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  text-align: center;
-  padding: 25px 10px;
-}
-
-.logo {
-  color: #ff4da6;
-  font-size: 52px;
-  font-weight: 900;
-  letter-spacing: 6px;
-  text-shadow: 0 0 20px #ff4da655;
-}
-
-.scissors { font-size: 30px; margin: 5px; }
-
-h1 { font-size: 22px; letter-spacing: 2px; }
-
-#date { color: #aaa; font-size: 14px; }
-
-main {
-  max-width: 1000px;
-  margin: auto;
-  padding: 10px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 15px;
-}
-
-.staff {
-  background: #202027;
-  border: 1px solid #38333e;
-  border-radius: 20px;
-  padding: 18px;
-  text-align: center;
-}
-
-.staff-top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.staff h2 {
-  color: #ff4da6;
-  font-size: 27px;
-  margin: 5px 0 15px;
-  letter-spacing: 2px;
-}
-
-.minimize {
-  position: absolute;
-  right: 0;
-  top: -2px;
-  width: 38px;
-  min-height: 34px;
-  border-radius: 10px;
-  background: #38333e;
-  color: white;
-  font-size: 22px;
-  font-weight: bold;
-}
-
-.counters {
-  display: flex;
-  justify-content: space-around;
-  margin-bottom: 18px;
-}
-
-.number {
-  font-size: 38px;
-  font-weight: bold;
-}
-
-.caption {
-  color: #aaa;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-.buttons {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-button {
-  border: none;
-  border-radius: 15px;
-  min-height: 75px;
-  font-size: 19px;
-  font-weight: 900;
-  cursor: pointer;
-  color: #111;
-  touch-action: manipulation;
-}
-
-button:active { transform: scale(.96); }
-
-.customer {
-  background: #28d878;
-  box-shadow: 0 0 18px #28d87855;
-}
-
-.product {
-  background: #ff963d;
-  box-shadow: 0 0 18px #ff963d55;
-}
-
-.staff.collapsed {
-  padding: 12px 18px;
-}
-
-.staff.collapsed .staff-top {
-  justify-content: flex-start;
-}
-
-.staff.collapsed h2 {
-  margin: 4px 45px 4px 0;
-  font-size: 22px;
-  text-align: left;
-}
-
-.staff.collapsed .counters,
-.staff.collapsed .buttons {
-  display: none;
-}
-
-.total {
-  max-width: 1000px;
-  margin: 15px auto;
-  padding: 22px 15px;
-  background: linear-gradient(135deg, #302333, #202027);
-  border: 1px solid #ff4da677;
-  border-radius: 20px;
-  text-align: center;
-}
-
-.total h2 {
-  color: #ff4da6;
-  letter-spacing: 2px;
-  margin: 0 0 15px;
-  font-size: 22px;
-}
-
-.total-grid {
-  display: flex;
-  justify-content: center;
-  gap: clamp(35px, 10vw, 110px);
-}
-
-.total .number {
-  font-size: 48px;
-}
-
-footer {
-  text-align: center;
-  color: #888;
-  padding: 15px;
-  font-size: 12px;
-}
-
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 10px}
+.logo{color:#ff4da6;font-size:52px;font-weight:900;letter-spacing:6px;text-shadow:0 0 20px #ff4da655}
+.scissors{font-size:30px;margin:5px}
+h1{font-size:22px;letter-spacing:2px}
+#date{color:#aaa;font-size:14px}
+main{max-width:1000px;margin:auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:15px}
+.staff{background:#202027;border:1px solid #38333e;border-radius:20px;padding:18px;text-align:center}
+.staff-top{display:flex;align-items:center;justify-content:center;position:relative}
+.staff h2{color:#ff4da6;font-size:27px;margin:5px 0 15px;letter-spacing:2px}
+.hide-button{position:absolute;right:0;top:0;width:27px;height:27px;min-height:27px;padding:0;border-radius:50%;background:#393541;color:#aaa;font-size:16px;font-weight:bold}
+.counters{display:flex;justify-content:space-around;margin-bottom:18px}
+.number{font-size:38px;font-weight:bold}
+.caption{color:#aaa;font-size:12px;letter-spacing:1px}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:15px;min-height:75px;font-size:19px;font-weight:900;cursor:pointer;color:#111;touch-action:manipulation}
+button:active{transform:scale(.96)}
+.customer{background:#28d878;box-shadow:0 0 18px #28d87855}
+.product{background:#ff963d;box-shadow:0 0 18px #ff963d55}
+.total{max-width:1000px;margin:15px auto;padding:22px 15px;background:linear-gradient(135deg,#302333,#202027);border:1px solid #ff4da677;border-radius:20px;text-align:center}
+.total h2{color:#ff4da6;letter-spacing:2px;margin:0 0 15px;font-size:22px}
+.total-grid{display:flex;justify-content:center;gap:clamp(35px,10vw,110px)}
+.total .number{font-size:48px}
+.hidden-area{max-width:1000px;margin:15px auto;padding:0 10px;text-align:center}
+.hidden-toggle{min-height:42px;padding:10px 16px;background:#302333;color:#ff9aca;border:1px solid #ff4da666;border-radius:12px;font-size:14px}
+.hidden-list{display:none;margin-top:10px;padding:12px;background:#202027;border-radius:14px}
+.hidden-list.open{display:block}
+.hidden-person{display:inline-block;margin:5px;padding:10px 14px;min-height:40px;background:#38333e;color:white;border-radius:10px;font-size:14px}
+footer{text-align:center;color:#888;padding:15px;font-size:12px}
 </style>
 </head>
-
 <body>
-
 <header>
-  <div class="logo">VIBE</div>
-  <div class="scissors">✂</div>
-  <h1>VIBE – DAGENS PRODUKSJON</h1>
-  <div id="date"></div>
+<div class="logo">VIBE</div>
+<div class="scissors">✂</div>
+<h1>VIBE – DAGENS PRODUKSJON</h1>
+<div id="date"></div>
 </header>
 
 <main id="staff"></main>
 
-<section class="total">
-  <h2>TOTALT I DAG</h2>
-  <div class="total-grid">
-    <div>
-      <div class="number" id="total-customers">0</div>
-      <div class="caption">KUNDER</div>
-    </div>
-    <div>
-      <div class="number" id="total-products">0</div>
-      <div class="caption">PRODUKTER</div>
-    </div>
-  </div>
+<section class="hidden-area">
+<button class="hidden-toggle" id="hidden-toggle">VIS SKJULTE FRISØRER</button>
+<div class="hidden-list" id="hidden-list"></div>
 </section>
 
-<footer>
-  VIBE – DAGENS PRODUKSJON
-</footer>
+<section class="total">
+<h2>TOTALT I DAG</h2>
+<div class="total-grid">
+<div><div class="number" id="total-customers">0</div><div class="caption">KUNDER</div></div>
+<div><div class="number" id="total-products">0</div><div class="caption">PRODUKTER</div></div>
+</div>
+</section>
+
+<footer>VIBE – DAGENS PRODUKSJON</footer>
 
 <script>
-const names = [
-  "THERESE",
-  "HELENE",
-  "KARMELE",
-  "ANNA",
-  "HEGE",
-  "TORILL",
-  "ILANA",
-  "ANDREA"
-];
+const names=["THERESE","HELENE","KARMELE","ANNA","HEGE","TORILL","ILANA","ANDREA"];
+const dateKey=new Date().toLocaleDateString("sv-SE");
+const dataKey="vibe-teller-"+dateKey;
+const hiddenKey="vibe-teller-hidden-"+dateKey;
 
-const dateKey = new Date().toLocaleDateString("sv-SE");
+document.getElementById("date").textContent=new Date().toLocaleDateString("no-NO",{
+weekday:"long",day:"numeric",month:"long",year:"numeric"
+});
 
-document.getElementById("date").textContent =
-  new Date().toLocaleDateString("no-NO", {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric"
-  });
+let records={};
+let hidden=[];
 
-let records = {};
-const minimized = {};
+try{records=JSON.parse(localStorage.getItem(dataKey)||"{}")}catch(e){records={}}
+try{hidden=JSON.parse(localStorage.getItem(hiddenKey)||"[]")}catch(e){hidden=[]}
 
-try {
-  records = JSON.parse(
-    localStorage.getItem("vibe-teller-" + dateKey) || "{}"
-  );
-} catch (error) {
-  records = {};
+function save(){
+localStorage.setItem(dataKey,JSON.stringify(records));
+localStorage.setItem(hiddenKey,JSON.stringify(hidden));
 }
 
-function save() {
-  localStorage.setItem(
-    "vibe-teller-" + dateKey,
-    JSON.stringify(records)
-  );
+function register(name,type){
+if(!records[name])records[name]={customers:0,products:0};
+records[name][type]++;
+save();
+render();
 }
 
-function register(name, type) {
-  if (!records[name]) {
-    records[name] = {
-      customers: 0,
-      products: 0
-    };
-  }
-
-  records[name][type]++;
-  save();
-  render();
+function hidePerson(name){
+if(!hidden.includes(name))hidden.push(name);
+save();
+render();
 }
 
-function render() {
-  const container = document.getElementById("staff");
-  container.innerHTML = "";
-
-  let totalCustomers = 0;
-  let totalProducts = 0;
-
-  names.forEach(name => {
-    const record = records[name] || {
-      customers: 0,
-      products: 0
-    };
-
-    totalCustomers += record.customers;
-    totalProducts += record.products;
-
-    const card = document.createElement("section");
-
-    card.className = "staff" +
-      (minimized[name] ? " collapsed" : "");
-
-    card.innerHTML = `
-      <div class="staff-top">
-        <h2>${name}</h2>
-        <button class="minimize" aria-label="Minimer eller åpne">
-          ${minimized[name] ? "+" : "−"}
-        </button>
-      </div>
-
-      <div class="counters">
-        <div>
-          <div class="number">${record.customers}</div>
-          <div class="caption">KUNDER</div>
-        </div>
-
-        <div>
-          <div class="number">${record.products}</div>
-          <div class="caption">PRODUKTER</div>
-        </div>
-      </div>
-
-      <div class="buttons">
-        <button class="customer">+ KUNDE</button>
-        <button class="product">+ PRODUKT</button>
-      </div>
-    `;
-
-    card.querySelector(".minimize").onclick = () => {
-      minimized[name] = !minimized[name];
-      render();
-    };
-
-    card.querySelector(".customer").onclick = () =>
-      register(name, "customers");
-
-    card.querySelector(".product").onclick = () =>
-      register(name, "products");
-
-    container.appendChild(card);
-  });
-
-  document.getElementById("total-customers").textContent =
-    totalCustomers;
-
-  document.getElementById("total-products").textContent =
-    totalProducts;
+function showPerson(name){
+hidden=hidden.filter(person=>person!==name);
+save();
+render();
 }
+
+function render(){
+const container=document.getElementById("staff");
+container.innerHTML="";
+let totalCustomers=0,totalProducts=0;
+
+names.forEach(name=>{
+const record=records[name]||{customers:0,products:0};
+totalCustomers+=record.customers;
+totalProducts+=record.products;
+
+if(hidden.includes(name))return;
+
+const card=document.createElement("section");
+card.className="staff";
+card.innerHTML=`
+<div class="staff-top">
+<h2>${name}</h2>
+<button class="hide-button" aria-label="Skjul ${name}">−</button>
+</div>
+<div class="counters">
+<div><div class="number">${record.customers}</div><div class="caption">KUNDER</div></div>
+<div><div class="number">${record.products}</div><div class="caption">PRODUKTER</div></div>
+</div>
+<div class="buttons">
+<button class="customer">+ KUNDE</button>
+<button class="product">+ PRODUKT</button>
+</div>`;
+
+card.querySelector(".hide-button").onclick=()=>hidePerson(name);
+card.querySelector(".customer").onclick=()=>register(name,"customers");
+card.querySelector(".product").onclick=()=>register(name,"products");
+container.appendChild(card);
+});
+
+document.getElementById("total-customers").textContent=totalCustomers;
+document.getElementById("total-products").textContent=totalProducts;
+
+const hiddenList=document.getElementById("hidden-list");
+hiddenList.innerHTML="";
+
+hidden.forEach(name=>{
+const button=document.createElement("button");
+button.className="hidden-person";
+button.textContent="+ "+name;
+button.onclick=()=>showPerson(name);
+hiddenList.appendChild(button);
+});
+
+const toggle=document.getElementById("hidden-toggle");
+toggle.textContent=hidden.length
+?"VIS SKJULTE FRISØRER ("+hidden.length+")"
+:"INGEN SKJULTE FRISØRER";
+
+toggle.disabled=hidden.length===0;
+}
+
+document.getElementById("hidden-toggle").onclick=()=>{
+document.getElementById("hidden-list").classList.toggle("open");
+};
 
 render();
 </script>
-
 </body>
 </html>

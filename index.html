@@ -30,20 +30,11 @@ header {
   text-shadow: 0 0 20px #ff4da655;
 }
 
-.scissors {
-  font-size: 30px;
-  margin: 5px;
-}
+.scissors { font-size: 30px; margin: 5px; }
 
-h1 {
-  font-size: 22px;
-  letter-spacing: 2px;
-}
+h1 { font-size: 22px; letter-spacing: 2px; }
 
-#date {
-  color: #aaa;
-  font-size: 14px;
-}
+#date { color: #aaa; font-size: 14px; }
 
 main {
   max-width: 1000px;
@@ -62,11 +53,31 @@ main {
   text-align: center;
 }
 
+.staff-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
 .staff h2 {
   color: #ff4da6;
   font-size: 27px;
   margin: 5px 0 15px;
   letter-spacing: 2px;
+}
+
+.minimize {
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 38px;
+  min-height: 34px;
+  border-radius: 10px;
+  background: #38333e;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
 }
 
 .counters {
@@ -95,16 +106,15 @@ main {
 button {
   border: none;
   border-radius: 15px;
-  min-height: 85px;
+  min-height: 75px;
   font-size: 19px;
   font-weight: 900;
   cursor: pointer;
   color: #111;
+  touch-action: manipulation;
 }
 
-button:active {
-  transform: scale(.96);
-}
+button:active { transform: scale(.96); }
 
 .customer {
   background: #28d878;
@@ -116,18 +126,59 @@ button:active {
   box-shadow: 0 0 18px #ff963d55;
 }
 
-button small {
-  display: block;
-  font-size: 11px;
-  margin-top: 6px;
+.staff.collapsed {
+  padding: 12px 18px;
+}
+
+.staff.collapsed .staff-top {
+  justify-content: flex-start;
+}
+
+.staff.collapsed h2 {
+  margin: 4px 45px 4px 0;
+  font-size: 22px;
+  text-align: left;
+}
+
+.staff.collapsed .counters,
+.staff.collapsed .buttons {
+  display: none;
+}
+
+.total {
+  max-width: 1000px;
+  margin: 15px auto;
+  padding: 22px 15px;
+  background: linear-gradient(135deg, #302333, #202027);
+  border: 1px solid #ff4da677;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.total h2 {
+  color: #ff4da6;
+  letter-spacing: 2px;
+  margin: 0 0 15px;
+  font-size: 22px;
+}
+
+.total-grid {
+  display: flex;
+  justify-content: center;
+  gap: clamp(35px, 10vw, 110px);
+}
+
+.total .number {
+  font-size: 48px;
 }
 
 footer {
   text-align: center;
   color: #888;
-  padding: 25px;
+  padding: 15px;
   font-size: 12px;
 }
+
 </style>
 </head>
 
@@ -142,8 +193,22 @@ footer {
 
 <main id="staff"></main>
 
+<section class="total">
+  <h2>TOTALT I DAG</h2>
+  <div class="total-grid">
+    <div>
+      <div class="number" id="total-customers">0</div>
+      <div class="caption">KUNDER</div>
+    </div>
+    <div>
+      <div class="number" id="total-products">0</div>
+      <div class="caption">PRODUKTER</div>
+    </div>
+  </div>
+</section>
+
 <footer>
-  Én registrering per ferdig kunde eller solgte produkt.
+  VIBE – DAGENS PRODUKSJON
 </footer>
 
 <script>
@@ -169,6 +234,7 @@ document.getElementById("date").textContent =
   });
 
 let records = {};
+const minimized = {};
 
 try {
   records = JSON.parse(
@@ -187,7 +253,10 @@ function save() {
 
 function register(name, type) {
   if (!records[name]) {
-    records[name] = { customers: 0, products: 0 };
+    records[name] = {
+      customers: 0,
+      products: 0
+    };
   }
 
   records[name][type]++;
@@ -199,17 +268,30 @@ function render() {
   const container = document.getElementById("staff");
   container.innerHTML = "";
 
+  let totalCustomers = 0;
+  let totalProducts = 0;
+
   names.forEach(name => {
     const record = records[name] || {
       customers: 0,
       products: 0
     };
 
+    totalCustomers += record.customers;
+    totalProducts += record.products;
+
     const card = document.createElement("section");
-    card.className = "staff";
+
+    card.className = "staff" +
+      (minimized[name] ? " collapsed" : "");
 
     card.innerHTML = `
-      <h2>${name}</h2>
+      <div class="staff-top">
+        <h2>${name}</h2>
+        <button class="minimize" aria-label="Minimer eller åpne">
+          ${minimized[name] ? "+" : "−"}
+        </button>
+      </div>
 
       <div class="counters">
         <div>
@@ -224,17 +306,15 @@ function render() {
       </div>
 
       <div class="buttons">
-        <button class="customer">
-          + KUNDE
-          <small>Ferdig kunde</small>
-        </button>
-
-        <button class="product">
-          + PRODUKT
-          <small>Solgt enhet</small>
-        </button>
+        <button class="customer">+ KUNDE</button>
+        <button class="product">+ PRODUKT</button>
       </div>
     `;
+
+    card.querySelector(".minimize").onclick = () => {
+      minimized[name] = !minimized[name];
+      render();
+    };
 
     card.querySelector(".customer").onclick = () =>
       register(name, "customers");
@@ -244,6 +324,12 @@ function render() {
 
     container.appendChild(card);
   });
+
+  document.getElementById("total-customers").textContent =
+    totalCustomers;
+
+  document.getElementById("total-products").textContent =
+    totalProducts;
 }
 
 render();
